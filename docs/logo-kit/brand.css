@@ -1,0 +1,207 @@
+/* CSwithRajnath · Saffron & Ink · Logo 106 */
+:root {
+  --brand-cream: #FFFAEE;
+  --brand-ink: #1C1812;
+  --brand-saffron: #FFBB0B;
+  --brand-navy: #12151F;
+  --brand-black: #000000;
+  --brand-white: #FFFFFF;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --font-ui: "Poppins", "Inter", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
+  --highlight: #FFDF71;
+  --highlight-contrast-text: var(--brand-ink);
+  --lesson-ink: var(--brand-ink);
+  --lesson-bar: #FFEFBE;
+  --lesson-active: var(--brand-ink);
+  --lesson-active-text: var(--highlight);
+}
+
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg-page: var(--brand-cream);
+  --bg-surface: var(--brand-white);
+  --bg-surface-alt: #FFF2D5;
+  --bg-header: var(--bg-page);
+  --text-primary: var(--brand-ink);
+  --text-secondary: #625B51;
+  --border: #E4DAC6;
+  --border-control: #806F56;
+  --brand-mark: var(--brand-black);
+  --brand-name: #AC3800;
+  --brand-chevron: #FFB400;
+  --lesson-panel: var(--brand-saffron);
+  --accent: var(--brand-ink);
+  --accent-hover: #352C20;
+  --accent-contrast-text: var(--brand-cream);
+  --link: var(--brand-name);
+  --focus: var(--brand-ink);
+  --status-success: #146443;
+  --status-warning: #88510D;
+  --status-error: #AF293F;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: var(--brand-navy);
+  --bg-surface: #1C2130;
+  --bg-surface-alt: #2A3040;
+  --bg-header: var(--bg-page);
+  --text-primary: var(--brand-cream);
+  --text-secondary: #C2C5D1;
+  --border: #3A4153;
+  --border-control: #96A1BB;
+  --brand-mark: var(--brand-white);
+  --brand-name: #FFBE18;
+  --brand-chevron: #FF772C;
+  --lesson-panel: #F4AB08;
+  --accent: var(--brand-saffron);
+  --accent-hover: #FFCE49;
+  --accent-contrast-text: var(--brand-ink);
+  --link: var(--brand-name);
+  --focus: var(--brand-saffron);
+  --status-success: #82DEB8;
+  --status-warning: #FFCC7A;
+  --status-error: #FF99A1;
+}
+
+.font-mono-nums {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navbar. The complete name is always part of the home link. */
+.cwr-header, .cwr-header * { box-sizing: border-box; }
+.cwr-header {
+  position: relative;
+  z-index: 20;
+  background: var(--bg-header);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  font: 500 14px/1.5 var(--font-ui);
+}
+.cwr-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: 10px 16px;
+  min-height: 64px;
+}
+.cwr-home {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  width: min(56vw, 194px);
+  min-height: 44px;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+}
+.cwr-home img { width: 100%; height: auto; display: block; }
+.cwr-home .cwr-dark, .cwr-theme .cwr-dark { display: none; }
+:root[data-theme="dark"] .cwr-home .cwr-light,
+:root[data-theme="dark"] .cwr-theme .cwr-light { display: none; }
+:root[data-theme="dark"] .cwr-home .cwr-dark,
+:root[data-theme="dark"] .cwr-theme .cwr-dark { display: block; }
+.cwr-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.cwr-header a { color: inherit; text-decoration: none; }
+.cwr-links { display: none; }
+.cwr-header .cwr-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  list-style: none;
+}
+.cwr-menu { position: relative; }
+.cwr-menu summary::-webkit-details-marker { display: none; }
+.cwr-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(244px, 100vw - 32px);
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+.cwr-links a, .cwr-popover a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+}
+.cwr-header .cwr-btn:hover, .cwr-menu[open] summary,
+.cwr-links a:hover, .cwr-popover a:hover { background: var(--bg-surface-alt); }
+.cwr-header a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.cwr-header :focus-visible, .cwr-home:focus-visible, .cwr-primary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (min-width: 640px) {
+  .cwr-bar { padding: 14px 24px; min-height: 72px; }
+  .cwr-home { width: 232px; }
+}
+@media (min-width: 900px) {
+  .cwr-menu { display: none; }
+  .cwr-links { display: flex; gap: 4px; }
+  .cwr-bar { gap: 24px; }
+}
+
+.cwr-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--accent);
+  color: var(--accent-contrast-text);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: 600 14px/1.5 var(--font-ui);
+  text-decoration: none;
+  cursor: pointer;
+}
+.cwr-primary:hover { background: var(--accent-hover); }
+
+/* A worked example keeps dark ink on its saffron surface in both themes. */
+.cwr-lesson {
+  background: var(--lesson-panel);
+  color: var(--lesson-ink);
+  --focus: var(--lesson-ink);
+  --accent: var(--lesson-ink);
+  --accent-hover: #352C20;
+  --accent-contrast-text: var(--brand-cream);
+  --link: var(--lesson-ink);
+}
+.cwr-lesson a { color: var(--lesson-ink); text-decoration: underline; }
+.cwr-lesson a.cwr-primary { color: var(--accent-contrast-text); text-decoration: none; }
+.cwr-lesson .cwr-bar-value {
+  color: var(--lesson-ink);
+  background: var(--lesson-bar);
+}
+.cwr-lesson .cwr-bar-value[aria-current="step"] {
+  color: var(--lesson-active-text);
+  background: var(--lesson-active);
+}

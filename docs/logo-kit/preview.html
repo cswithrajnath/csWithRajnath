@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saffron &amp; Ink · CSwithRajnath</title>
+<script src="init-theme.js"></script>
+<link rel="icon" type="image/svg+xml" href="public/favicon.svg">
+<link rel="stylesheet" href="brand.css">
+<style>
+@font-face{font-family:Poppins;src:url("preview-fonts/Poppins_400Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url("preview-fonts/Poppins_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.6 var(--font-ui);background:var(--bg-page);color:var(--text-primary)}
+h1,h2,p,figure{margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+main{margin:auto;max-width:1152px;padding:32px 24px 55px}
+main>section{scroll-margin-top:18px}
+main>section+section{margin-top:32px}
+h2{font-size:19px;line-height:1.35;letter-spacing:-.035em;margin:0 0 13px}
+.hero{display:grid;grid-template-columns:46fr 54fr;min-height:394px;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.intro{align-self:center;padding:30px clamp(20px,3.4vw,42px);min-width:0}
+.intro p{max-width:36ch;color:var(--text-primary);text-wrap:pretty}
+.intro b,.breadcrumb{color:var(--brand-name)}
+.breadcrumb{font:700 12px/1.4 var(--font-code);letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,54px);font-weight:800;line-height:1.12;letter-spacing:-.055em;margin:12px 0}
+h1 span{position:relative;isolation:isolate}
+h1 span::after{content:"";position:absolute;inset:auto -2% 7%;height:20%;transform:rotate(-3deg);z-index:-1;background:var(--lesson-panel)}
+:root[data-theme="dark"] h1 span::after{background:#AB4300}
+.actions,.row{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+.actions{margin-top:24px}
+.actions button{min-height:44px;transition:transform .16s ease}
+.actions button:not(:disabled):hover{transform:translateY(-2px)}
+#prev{display:grid;place-items:center;border:1px solid currentColor;background:transparent;border-radius:8px;width:44px;color:var(--text-primary)}
+#prev:disabled{color:var(--text-secondary);border-color:var(--border);cursor:default}
+#next{gap:16px;min-width:149px;justify-content:space-between}
+.cwr-lesson{padding:28px clamp(20px,3.4vw,42px);display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+.cwr-lesson .row{font-size:13px}
+.plot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:end;gap:clamp(4px,.8vw,10px);height:clamp(182px,22vw,230px);border-bottom:2px solid var(--lesson-ink);list-style:none;padding:0;margin:0;min-width:0}
+.cwr-bar-value{height:var(--height);position:relative;text-align:center;line-height:1.3;padding-top:9px;font:700 clamp(15px,2vw,22px)/1.25 var(--font-code);font-variant-numeric:tabular-nums;border-radius:4px 4px 0 0;transition:background-color .22s,color .22s,transform .22s}
+.cwr-bar-value[aria-current="step"]::before{content:"";position:absolute;left:50%;top:-21px;transform:translateX(-50%);border-inline:6px solid transparent;border-top:9px solid var(--lesson-ink)}
+.cwr-bar-value.discarded{background:transparent;text-decoration:line-through;transform:translateY(3px)}
+#feedback{min-height:3em;font-size:14px;line-height:1.5;display:flex;align-items:center}
+.pair,.palette{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{border:1px solid var(--border);border-radius:14px;padding:17px 21px}
+figcaption{font-size:13px}
+figure img{display:block;width:90%;height:auto;margin:clamp(26px,4.1vw,50px) auto}
+.day{background:var(--brand-cream);color:var(--brand-ink)}
+.night{background:var(--brand-navy);color:var(--brand-cream)}
+.palette{grid-template-columns:repeat(4,minmax(0,1fr))}
+.swatch{min-width:0}
+.tone{height:70px;border-radius:8px;border:1px solid var(--border)}
+.spec{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:14px;padding:9px 0}
+.spec span,.secondary{color:var(--text-secondary);font-size:13px}
+#type .pair{border-top:1px solid var(--border);padding-top:16px}
+.sample{font-size:clamp(18px,2.2vw,24px);letter-spacing:-.035em;font-weight:700}
+#type code{font-size:clamp(14px,1.65vw,19px);overflow-wrap:anywhere}
+footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0 0;margin-top:32px;border-top:1px solid var(--border)}
+footer a{color:var(--link);font-weight:600;flex:none;text-underline-offset:4px}
+@media(max-width:900px){.spec{flex-direction:column}.intro p{font-size:14px}}
+@media(max-width:699px){
+  main{padding:18px 16px 36px}.hero,.pair{grid-template-columns:minmax(0,1fr)}
+  .intro{padding:23px 18px}.intro p{max-width:46ch}.actions{margin-top:18px}
+  .cwr-lesson{padding:19px 16px;gap:16px}.cwr-lesson .row{font-size:12px}
+  .plot{height:168px}.cwr-bar-value{padding-top:6px}
+  #feedback{font-size:13px}.palette{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair,.palette{gap:12px}.tone{height:50px}.spec{padding:5px 0}
+  figure{padding:13px 16px}figure img{width:96%;margin:28px auto}
+  footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.actions button,.cwr-bar-value{transition:none}}
+</style>
+</head>
+<body id="top">
+<header class="cwr-header"><div class="cwr-bar"><a class="cwr-home" href="#top" aria-label="CSwithRajnath home"><img class="cwr-light" src="public/brand/CSwithRajnath-light.svg" alt="" width="388" height="52"><img class="cwr-dark" src="public/brand/CSwithRajnath-dark.svg" alt="" width="388" height="52"></a><div class="cwr-actions"><nav class="cwr-links" aria-label="Main"><a href="#lesson">Lesson</a><a href="#logo">Logo</a><a href="#colours">Colours</a><a href="#type">Typography</a></nav><button type="button" class="cwr-btn cwr-theme" aria-label="Switch between light and dark themes"><svg class="cwr-light" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"></path></svg><svg class="cwr-dark" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg></button><details class="cwr-menu"><summary class="cwr-btn" aria-label="Navigation menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></summary><nav class="cwr-popover" aria-label="Mobile"><a href="#lesson">Lesson</a><a href="#logo">Logo</a><a href="#colours">Colours</a><a href="#type">Typography</a></nav></details></div></div></header>
+<main>
+<section class="hero" id="lesson" aria-labelledby="lesson-title">
+  <div class="intro">
+    <div class="breadcrumb">Algorithms &nbsp; › &nbsp; Searching</div>
+    <h1 id="lesson-title">Binary <span>search</span></h1>
+    <p>Find <b>19</b> in a sorted array. Start in the middle and cut the search range in half.</p>
+    <div class="actions">
+      <button id="prev" aria-label="Previous step" type="button" disabled><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+      <button id="next" class="cwr-primary" type="button"><span id="step-title">Next step</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="step-icon" d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="cwr-lesson">
+    <div class="row font-mono-nums"><span id="step">Step 1 of 3</span><b>Target = 19</b></div>
+    <ol class="plot" aria-label="Sorted array. The current step marks the middle number.">
+      <li class="cwr-bar-value" style="--height:28.63%">3</li>
+      <li class="cwr-bar-value" style="--height:37.47%">7</li>
+      <li class="cwr-bar-value" style="--height:46.31%">11</li>
+      <li class="cwr-bar-value" style="--height:52.94%" aria-current="step">14</li>
+      <li class="cwr-bar-value" style="--height:63.99%">19</li>
+      <li class="cwr-bar-value" style="--height:72.83%">23</li>
+      <li class="cwr-bar-value" style="--height:90.51%">31</li>
+    </ol>
+    <p id="feedback" aria-live="polite" aria-atomic="true">14 is less than 19. Search the right half.</p>
+  </div>
+</section>
+<section id="logo" aria-labelledby="logos">
+  <h2 id="logos">Logo 106</h2>
+  <div class="pair">
+    <figure class="day"><figcaption class="row"><b>Light</b><span class="font-mono-nums">#FFFAEE</span></figcaption><img width="388" height="52" src="public/brand/CSwithRajnath-light.svg" alt="CSwithRajnath on cream"></figure>
+    <figure class="night"><figcaption class="row"><b>Dark</b><span class="font-mono-nums">#12151F</span></figcaption><img width="388" height="52" src="public/brand/CSwithRajnath-dark.svg" alt="CSwithRajnath on dark navy"></figure>
+  </div>
+</section>
+<section id="colours" aria-labelledby="colours-title">
+  <h2 id="colours-title">Saffron &amp; Ink</h2>
+  <div class="palette">
+    <div class="swatch"><div class="tone" style="background:var(--brand-cream)"></div><div class="spec"><b>Cream</b><span class="font-mono-nums">#FFFAEE</span></div></div>
+    <div class="swatch"><div class="tone" style="background:var(--brand-ink)"></div><div class="spec"><b>Ink</b><span class="font-mono-nums">#1C1812</span></div></div>
+    <div class="swatch"><div class="tone" style="background:var(--brand-saffron)"></div><div class="spec"><b>Saffron</b><span class="font-mono-nums">#FFBB0B</span></div></div>
+    <div class="swatch"><div class="tone" style="background:var(--brand-navy)"></div><div class="spec"><b>Dark navy</b><span class="font-mono-nums">#12151F</span></div></div>
+  </div>
+</section>
+<section id="type" aria-labelledby="type-title">
+  <h2 id="type-title">Typography</h2>
+  <div class="pair">
+    <div><p class="secondary">Poppins</p><div class="sample">How binary search works</div></div>
+    <div><p class="secondary">JetBrains Mono or system monospace</p><code class="font-mono-nums">mid = (low + high) // 2</code></div>
+  </div>
+</section>
+<footer><span class="secondary">CSwithRajnath · Saffron &amp; Ink</span><a href="#top">Back to navbar</a></footer>
+</main>
+<script>
+const root=document.documentElement,menu=document.querySelector(".cwr-menu");
+document.querySelector(".cwr-theme").addEventListener("click",()=>{
+  const next=root.dataset.theme==="dark"?"light":"dark";
+  root.dataset.theme=next;
+  try{localStorage.setItem("cswithrajnath_theme",next)}catch{}
+});
+for(const type of ["pointerdown","focusin","click"]){
+  document.addEventListener(type,e=>{
+    if(!menu.contains(e.target)||(type==="click"&&e.target.closest("a"))) menu.open=false;
+  });
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus()}
+});
+window.addEventListener("resize",()=>{if(innerWidth>=900)menu.open=false});
+</script>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s);
+  const items = document.querySelectorAll(".plot li");
+  const frames = [
+    [0,6,3,"14 is less than 19. Search the right half."],
+    [4,6,5,"23 is greater than 19. Search to its left."],
+    [4,4,4,"Found 19 at index 4 in three comparisons."]
+  ];
+  let step=0;
+  function update(){
+    const [low,high,mid,explanation]=frames[step],last=step===frames.length-1;
+    id("prev").disabled=step===0;
+    id("step-title").textContent=last?"Start again":"Next step";
+    id("step-icon").setAttribute("d",last?"M3 4v6h6M3 10a9 9 0 1 1 2 8":"M4 12h16M13 5l7 7-7 7");
+    id("step").textContent="Step "+(step+1)+" of "+frames.length;
+    items.forEach((el,i)=>{
+      el.classList.toggle("discarded",i<low||i>high);
+      if(i===mid)el.setAttribute("aria-current","step");
+      else el.removeAttribute("aria-current");
+    });
+    id("feedback").textContent=explanation;
+  }
+  id("next").addEventListener("click",()=>{step=(step+1)%frames.length;update()});
+  id("prev").addEventListener("click",()=>{step=Math.max(0,step-1);update()});
+  update();
+})();
+</script>
+</body></html>
